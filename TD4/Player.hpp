@@ -10,9 +10,24 @@
 class Player {
 public:
     Player(const std::string& _playerName);
-    Player(const Player&) = default;
-    virtual ~Player() = default;
+    Player(const Player&) = delete;
+    Player& operator=(const Player&) = delete;
+    ~Player();
 
+    // new fonction pour jouer au jeu dans le main
+
+    void addCardToBench(Card* card);
+    void activatePokemonCard(int index);
+    void attachEnergyCard(int energyIndex, int pokemonIndex);
+    void displayBench() const;
+    void displayAction() const;
+    void attack(int pokemonIndex,int attackIndex,
+            Player& opponent,int targetIndex);
+    void useTrainer(int index);
+
+    std::string getPlayerName() const;
+
+    
 private:
     std::string playerName;
 

@@ -11,6 +11,9 @@ public:
 
     TrainerCard(const TrainerCard&) = default;
     virtual ~TrainerCard() = default;
+	// new fonction pour jouer au jeu dans le main
+    void displayInfo() const override;
+    std::string getTrainerEffect() const;
 private:
 	std::string trainerEffect = "heal all your action pokemon";
 };

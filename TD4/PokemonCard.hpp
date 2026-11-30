@@ -22,7 +22,13 @@ public:
 	PokemonCard(const PokemonCard&) = default;
 	virtual ~PokemonCard() = default;
 
+	// new fonction pour jouer au jeu dans le main
 	void displayInfo() const override;
+	void attachEnergy();
+    void takeDamage(int damage);
+    int getAttackDamage(int attackIndex) const;
+    std::string getPokemonName() const;
+	std::string getAttackName(int attackIndex) const;
 
 private:
 	std::string pokemonType;
@@ -30,6 +36,7 @@ private:
 	int evolutionLevel;
 	int maxHp;
 	int hp;
+	int attachedEnergy = 0;
 	std::vector<std::tuple<int, int, std::string, int>> attacks;
 };
 

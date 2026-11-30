@@ -33,4 +33,38 @@ void PokemonCard::displayInfo() const {
     std::cout << "Family : " << familyName << std::endl;
     std::cout << "Evolution level : " << evolutionLevel << std::endl;
     std::cout << "HP : " << hp << "/" << maxHp << std::endl;
+    std::cout << "Attached energy : " << attachedEnergy << std::endl;
+
+    for (const auto& attack : attacks) {
+        std::cout << "Attack " << std::get<0>(attack)
+                  << " : " << std::get<2>(attack)
+                  << " | Damage : " << std::get<3>(attack)
+                  << " | Energy needed : " << std::get<1>(attack)
+                  << std::endl;
+    }
+}
+
+void PokemonCard::attachEnergy() {
+    attachedEnergy++;
+}
+
+void PokemonCard::takeDamage(int damage) {
+    hp -= damage;
+    if (hp < 0) { hp = 0;}
+}
+
+int PokemonCard::getAttackDamage(int attackIndex) const {
+    if (attackIndex < 0 || attackIndex >= static_cast<int>(attacks.size())) {
+        return 0; }
+    return std::get<3>(attacks[attackIndex]);
+}
+
+std::string PokemonCard::getPokemonName() const {return cardName; }
+
+std::string PokemonCard::getAttackName(int attackIndex) const {
+    if (attackIndex < 0 || attackIndex >= static_cast<int>(attacks.size())) {
+        return "";
+    }
+
+    return std::get<2>(attacks[attackIndex]);
 }

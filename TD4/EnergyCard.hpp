@@ -12,6 +12,10 @@ public:
 	EnergyCard(const EnergyCard&) = default;
 	virtual ~EnergyCard() = default;
 
+	// new fonction pour jouer au jeu dans le main
+	void displayInfo() const override;
+    std::string getEnergyType() const;
+
 private:
 	std::string energyType;
 };
