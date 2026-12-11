@@ -32,7 +32,10 @@ int main() {
         cout << "Sensor trouver dans la liste" << endl;
         result->printInfo();
     }
-
+    delete t1;
+    delete t2;
+    delete h1;
+    delete w1;
 
 
     return 0;

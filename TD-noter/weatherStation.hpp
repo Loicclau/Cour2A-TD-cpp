@@ -20,8 +20,8 @@ public:
     void listSensors();
     bool addSensor(Sensor* sensor);
     Sensor* searchSensorById(string id);
-    // bool removeSensorById(string id); //pas eu le temps
-    // bool averagePowerDrawByType (string type);
+    // bool removeSensorById(string id); 
+    // double averagePowerDrawByType (string type);
 
 };
 

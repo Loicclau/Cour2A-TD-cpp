@@ -12,7 +12,7 @@ void WeatherStation::listSensors() {
     cout << "Weather Station : " << name << endl;
 
     for (size_t i = 0; i < sensors.size(); i++) {
-        cout<<"Le sensor "<< i <<endl,
+        cout<<"Le sensor "<< i <<endl;
         sensors[i]->printInfo();
         cout << "\n" <<endl;
     }
